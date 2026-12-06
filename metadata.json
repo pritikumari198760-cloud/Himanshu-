@@ -1,0 +1,6 @@
+{
+  "name": "Verve",
+  "description": "Modern multi-category e-commerce platform with storefront, product zoom, cart, coupons, checkout, order tracking, wishlist, and admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

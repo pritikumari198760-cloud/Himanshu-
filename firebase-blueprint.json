@@ -1,0 +1,231 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item with pricing, stock, variations, and merchandising flags.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Product display title" },
+        "description": { "type": "string", "description": "Detailed product description" },
+        "categoryId": { "type": "string", "description": "Category identifier" },
+        "categoryName": { "type": "string", "description": "Category display name" },
+        "priceCents": { "type": "integer", "description": "Selling price in cents" },
+        "originalPriceCents": { "type": "integer", "description": "Compare-at MRP in cents" },
+        "stock": { "type": "integer", "description": "Available inventory units" },
+        "ratingAvg": { "type": "number", "description": "Average star rating 0-5" },
+        "ratingCount": { "type": "integer", "description": "Total rating count" },
+        "imageKey": { "type": "string", "description": "Studio drawable key or image URL" },
+        "sizes": { "type": "array", "description": "Bounded list of available sizes" },
+        "colors": { "type": "array", "description": "Bounded list of available colors" },
+        "featured": { "type": "boolean", "description": "Featured on homepage" },
+        "trending": { "type": "boolean", "description": "Trending item flag" },
+        "newArrival": { "type": "boolean", "description": "New arrival flag" },
+        "bestSeller": { "type": "boolean", "description": "Best seller flag" },
+        "active": { "type": "boolean", "description": "Whether product is visible in storefront" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["name", "description", "categoryId", "categoryName", "priceCents", "originalPriceCents", "stock", "ratingAvg", "ratingCount", "imageKey", "sizes", "colors", "featured", "trending", "newArrival", "bestSeller", "active", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer rating and review for a catalog product.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Parent product document ID" },
+        "userId": { "type": "string", "description": "Author Firebase UID" },
+        "authorName": { "type": "string", "description": "Display name of reviewer" },
+        "rating": { "type": "integer", "description": "Star rating 1 to 5" },
+        "title": { "type": "string", "description": "Short review headline" },
+        "comment": { "type": "string", "description": "Review body text" },
+        "verifiedPurchase": { "type": "boolean", "description": "Verified buyer badge" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["productId", "userId", "authorName", "rating", "title", "comment", "verifiedPurchase", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Storefront product category with merchandising metadata.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Category display name" },
+        "slug": { "type": "string", "description": "URL-safe category slug" },
+        "tagline": { "type": "string", "description": "Short editorial subtitle" },
+        "imageKey": { "type": "string", "description": "Drawable key or image URL" },
+        "sortOrder": { "type": "integer", "description": "Display sort order" },
+        "active": { "type": "boolean", "description": "Whether category is active" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["name", "slug", "tagline", "imageKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by administrators.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "description": "Uppercase promo code" },
+        "description": { "type": "string", "description": "Offer details" },
+        "discountPercent": { "type": "integer", "description": "Percentage discount 1-90" },
+        "minOrderCents": { "type": "integer", "description": "Minimum subtotal in cents" },
+        "maxDiscountCents": { "type": "integer", "description": "Maximum discount cap in cents" },
+        "active": { "type": "boolean", "description": "Whether coupon is redeemable" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["code", "description", "discountPercent", "minOrderCents", "maxDiscountCents", "active", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and newsletter preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Customer display name" },
+        "email": { "type": "string", "description": "Customer email address" },
+        "phone": { "type": "string", "description": "Optional phone number" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "newsletterOptIn": { "type": "boolean", "description": "Newsletter subscription preference" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "newsletterOptIn", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Saved customer shipping address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "label": { "type": "string", "description": "Address label e.g. Home" },
+        "recipientName": { "type": "string", "description": "Recipient full name" },
+        "phone": { "type": "string", "description": "Contact phone number" },
+        "line1": { "type": "string", "description": "Street address line 1" },
+        "line2": { "type": "string", "description": "Apartment or suite" },
+        "city": { "type": "string", "description": "City" },
+        "state": { "type": "string", "description": "State or region" },
+        "postalCode": { "type": "string", "description": "ZIP or PIN code" },
+        "country": { "type": "string", "description": "Country" },
+        "defaultAddress": { "type": "boolean", "description": "Default shipping address flag" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "label", "recipientName", "phone", "line1", "city", "state", "postalCode", "country", "defaultAddress", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Line item in a user's cloud-synced shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "productId": { "type": "string", "description": "Catalog product ID" },
+        "productName": { "type": "string", "description": "Snapshot product title" },
+        "imageKey": { "type": "string", "description": "Product image key or URL" },
+        "unitPriceCents": { "type": "integer", "description": "Unit selling price in cents" },
+        "originalPriceCents": { "type": "integer", "description": "Unit MRP in cents" },
+        "selectedSize": { "type": "string", "description": "Selected size variation" },
+        "selectedColor": { "type": "string", "description": "Selected color variation" },
+        "quantity": { "type": "integer", "description": "Item quantity 1-20" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "productId", "productName", "imageKey", "unitPriceCents", "originalPriceCents", "selectedSize", "selectedColor", "quantity", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved wishlist product reference for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "productId": { "type": "string", "description": "Catalog product ID" },
+        "productName": { "type": "string", "description": "Product name" },
+        "categoryName": { "type": "string", "description": "Category name" },
+        "imageKey": { "type": "string", "description": "Product image key or URL" },
+        "priceCents": { "type": "integer", "description": "Current price in cents" },
+        "originalPriceCents": { "type": "integer", "description": "Original MRP in cents" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "productId", "productName", "categoryName", "imageKey", "priceCents", "originalPriceCents", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with line items, payment summary, shipping summary, and fulfillment status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Customer Firebase Auth UID" },
+        "customerName": { "type": "string", "description": "Customer name" },
+        "customerEmail": { "type": "string", "description": "Customer email" },
+        "shippingSummary": { "type": "string", "description": "Formatted shipping destination" },
+        "items": { "type": "array", "description": "Bounded order line items (1-30)" },
+        "itemCount": { "type": "integer", "description": "Total unit count" },
+        "subtotalCents": { "type": "integer", "description": "Subtotal before discount" },
+        "discountCents": { "type": "integer", "description": "Coupon discount applied" },
+        "shippingCents": { "type": "integer", "description": "Shipping fee in cents" },
+        "totalCents": { "type": "integer", "description": "Grand total charged" },
+        "couponCode": { "type": "string", "description": "Applied promo code if any" },
+        "paymentMethod": { "type": "string", "enum": ["upi", "card", "netbanking", "cod"], "description": "Selected payment rail" },
+        "paymentStatus": { "type": "string", "enum": ["paid", "pending_cod", "refunded"], "description": "Payment settlement state" },
+        "paymentReference": { "type": "string", "description": "Gateway or UPI transaction reference" },
+        "status": { "type": "string", "enum": ["placed", "packed", "shipped", "delivered", "cancelled"], "description": "Order fulfillment status" },
+        "trackingNumber": { "type": "string", "description": "Carrier tracking code" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "customerName", "customerEmail", "shippingSummary", "items", "itemCount", "subtotalCents", "discountCents", "shippingCents", "totalCents", "couponCode", "paymentMethod", "paymentStatus", "paymentReference", "status", "trackingNumber", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized admin UID registry entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Admin Firebase Auth UID" },
+        "email": { "type": "string", "description": "Admin email" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products collection"
+    },
+    "/products/{productId}/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews subcollection under each product"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories collection"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons collection"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer user profile documents"
+    },
+    "/users/{userId}/addresses/{addressId}": {
+      "schema": { "$ref": "#/entities/Address" },
+      "description": "Customer saved shipping addresses"
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer shopping cart items"
+    },
+    "/users/{userId}/wishlist/{wishlistId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "Customer wishlist items"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders collection"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted administrator UIDs"
+    }
+  }
+}

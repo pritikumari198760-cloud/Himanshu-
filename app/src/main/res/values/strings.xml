@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Verve</string>
+    <string name="brand_tagline">Curated Objects, Everyday Luxury</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_cart">Cart</string>
+    <string name="nav_account">Account</string>
+    <string name="nav_admin">Admin</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+</resources>
